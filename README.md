@@ -6,19 +6,6 @@
 # 💫 About Me:
 🔭 I’m currently working on Learning New Skills like <br>      AIML, WEB3, BLOCKCHAIN AND UPCOMING TECH's
 
-<!-- LATEST-PROJECTS:START -->
-## 🚀 Latest Projects
-
-My newest public projects, updated automatically from GitHub.
-
-| Project / Repository | Description | Main language | Created |
-|---|---|---|---|
-| [PRALAY-X](https://github.com/shashank25sha/PRALAY-X) | AI-Powered Intelligent Disaster Management Platform | TypeScript | 07 Dec 2026 |
-
-*Last checked: 2026-12-09 15:31 UTC*
-<!-- LATEST-PROJECTS:END -->
-
-
 ## 🌐 Socials:
 [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/https://www.instagram.com/shashank_yk/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/shashank-ku-shrivastava/) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/https://x.com/Shashank_25oct) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:shashank25shri@gmail.com) 
 
@@ -36,8 +23,17 @@ My newest public projects, updated automatically from GitHub.
 ![](https://streak-stats.demolab.com/?user=shashank25sha&theme=dark&hide_border=false)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=shashank25sha&theme=dark&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=shashank25sha&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+<!-- LATEST-PROJECTS:START -->
+## 🚀 Latest Projects
+
+My newest public projects, updated automatically from GitHub.
+
+| Project / Repository | Description | Main language | Created |
+|---|---|---|---|
+| [PRALAY-X](https://github.com/shashank25sha/PRALAY-X) | AI-Powered Intelligent Disaster Management Platform | TypeScript | 07 Dec 2026 |
+
+*Last checked: 2026-12-09 15:31 UTC*
+<!-- LATEST-PROJECTS:END -->
 
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
