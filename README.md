@@ -11,6 +11,11 @@
 
 My newest public projects, updated automatically from GitHub.
 
+| Project / Repository | Description | Main language | Created |
+|---|---|---|---|
+| [PRALAY-X](https://github.com/shashank25sha/PRALAY-X) | AI-Powered Intelligent Disaster Management Platform | TypeScript | 07 Dec 2026 |
+
+*Last checked: 2026-12-09 15:30 UTC*
 <!-- LATEST-PROJECTS:END -->
 
 
