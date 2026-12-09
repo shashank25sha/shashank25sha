@@ -6,6 +6,25 @@
 # 💫 About Me:
 🔭 I’m currently working on Learning New Skills like <br>      AIML, WEB3, BLOCKCHAIN AND UPCOMING TECH's
 
+LATEST PROJECTS — README INSERT
+
+Paste this block into your existing profile README.md exactly once, at the position
+where you want the Latest Projects box/table to appear (recommended: immediately
+after About Me and before Socials).
+
+Do not replace your existing README. Add only this block.
+
+<!-- LATEST-PROJECTS:START -->
+## 🚀 Latest Projects
+
+My newest public projects, updated automatically from GitHub.
+
+<!-- LATEST-PROJECTS:END -->
+
+The GitHub Actions workflow will replace only the content between these two
+HTML markers. Everything outside the markers is left unchanged.
+
+
 
 ## 🌐 Socials:
 [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/https://www.instagram.com/shashank_yk/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/shashank-ku-shrivastava/) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/https://x.com/Shashank_25oct) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:shashank25shri@gmail.com) 
