@@ -32,6 +32,7 @@
 
 ### 🔝 Top Contributed Repo
 ![](https://github-contributor-stats.vercel.app/api?username=shashank25sha&limit=5&theme=dark&combine_all_yearly_contributions=true)
+![](https://github.com/shashank25sha/PRALAY-X)
 
 ---
 [![](https://komarev.com/ghpvc/?username=shashank25sha&icon=0&color=0)](https://visitcount.itsvg.in)
