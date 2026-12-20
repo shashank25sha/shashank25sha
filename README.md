@@ -33,7 +33,7 @@ My newest public projects, updated automatically from GitHub.
 | [Hastwani-Assistive-Glove](https://github.com/shashank25sha/Hastwani-Assistive-Glove) | HASTWANI is a Gesture-to-Speech and Voice-to-Text Assistive Glove. It converts hand gestures into speech for easier communication. It also converts spoken words into text for display. Designed to support accessible and barrier-free communication. | Not specified | 19 Dec 2026 |
 | [PRALAY-X](https://github.com/shashank25sha/PRALAY-X) | PRALAY-X is an AI-powered Intelligent Disaster Management Platform. It enables real-time disaster monitoring and risk assessment. The system supports emergency response and resource coordination. Designed to enhance disaster preparedness and save lives. | TypeScript | 07 Dec 2026 |
 
-*Last checked: 2026-12-19 22:13 UTC*
+*Last checked: 2026-12-20 01:03 UTC*
 <!-- LATEST-PROJECTS:END -->
 
 ### ✍️ Random Dev Quote
