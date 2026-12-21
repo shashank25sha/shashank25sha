@@ -1,3 +1,4 @@
+```yaml
 name: Update Latest Projects
 
 on:
@@ -12,6 +13,7 @@ permissions:
 jobs:
   update-latest-projects:
     runs-on: ubuntu-latest
+
     steps:
       - name: Update the Latest Projects section
         uses: actions/github-script@v7
@@ -25,8 +27,13 @@ jobs:
             const END = "<!-- LATEST-PROJECTS:END -->";
             const MAX_PROJECTS = 6;
 
-            // Fetch repositories owned by this account. Only public, non-fork,
-            // non-archived repositories are included.
+            // Manually specify languages where GitHub API returns null.
+            const languageOverrides = {
+              "KAPS-DCHAT-WEB": "Java",
+              "Hastwani-Assistive-Glove": "Java"
+            };
+
+            // Fetch repositories owned by this account.
             const repositories = await github.paginate(
               github.rest.repos.listForUser,
               {
@@ -38,6 +45,7 @@ jobs:
               }
             );
 
+            // Keep only public, non-fork, non-archived repositories.
             const projects = repositories
               .filter(repo =>
                 !repo.private &&
@@ -45,9 +53,12 @@ jobs:
                 !repo.archived &&
                 repo.name.toLowerCase() !== PROFILE_REPO.toLowerCase()
               )
-              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+              .sort((a, b) =>
+                new Date(b.created_at) - new Date(a.created_at)
+              )
               .slice(0, MAX_PROJECTS);
 
+            // Escape table values safely.
             const escapeCell = value =>
               String(value || "—")
                 .replace(/\r?\n/g, " ")
@@ -55,20 +66,34 @@ jobs:
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
 
+            // Generate project table rows.
             const rows = projects.map(repo => {
               const name = escapeCell(repo.name);
-              const description = escapeCell(repo.description || "No description added yet");
-              const language = escapeCell(repo.language || "Not specified");
-              const created = new Date(repo.created_at).toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                timeZone: "UTC"
-              });
+
+              const description = escapeCell(
+                repo.description || "No description added yet"
+              );
+
+              const language = escapeCell(
+                languageOverrides[repo.name] ||
+                repo.language ||
+                "Not specified"
+              );
+
+              const created = new Date(repo.created_at).toLocaleDateString(
+                "en-GB",
+                {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "UTC"
+                }
+              );
 
               return `| [${name}](${repo.html_url}) | ${description} | ${language} | ${created} |`;
             });
 
+            // Build the Latest Projects section.
             const section = [
               START,
               "## 🚀 Latest Projects",
@@ -77,12 +102,15 @@ jobs:
               "",
               "| Project / Repository | Description | Main language | Created |",
               "|---|---|---|---|",
-              ...(rows.length ? rows : ["| No eligible public repositories found yet | — | — | — |"]),
+              ...(rows.length
+                ? rows
+                : ["| No eligible public repositories found yet | — | — | — |"]),
               "",
               `*Last checked: ${new Date().toISOString().replace("T", " ").slice(0, 16)} UTC*`,
               END
             ].join("\n");
 
+            // Fetch the profile README.
             const { data: readme } = await github.rest.repos.getContent({
               owner: OWNER,
               repo: PROFILE_REPO,
@@ -90,10 +118,17 @@ jobs:
             });
 
             if (Array.isArray(readme) || readme.type !== "file") {
-              throw new Error(`${README_PATH} was not found as a file in ${OWNER}/${PROFILE_REPO}.`);
+              throw new Error(
+                `${README_PATH} was not found as a file in ${OWNER}/${PROFILE_REPO}.`
+              );
             }
 
-            const original = Buffer.from(readme.content, "base64").toString("utf8");
+            const original = Buffer.from(
+              readme.content,
+              "base64"
+            ).toString("utf8");
+
+            // Validate section markers.
             const startCount = original.split(START).length - 1;
             const endCount = original.split(END).length - 1;
 
@@ -108,20 +143,27 @@ jobs:
             const endIndex = original.indexOf(END);
 
             if (endIndex < startIndex) {
-              throw new Error("The Latest Projects markers are in the wrong order.");
+              throw new Error(
+                "The Latest Projects markers are in the wrong order."
+              );
             }
 
             const endAfterMarker = endIndex + END.length;
+
+            // Replace only the Latest Projects section.
             const updated =
               original.slice(0, startIndex) +
               section +
               original.slice(endAfterMarker);
 
             if (updated === original) {
-              core.info("Latest Projects is already up to date; no commit is needed.");
+              core.info(
+                "Latest Projects is already up to date; no commit is needed."
+              );
               return;
             }
 
+            // Commit updated README.
             await github.rest.repos.createOrUpdateFileContents({
               owner: OWNER,
               repo: PROFILE_REPO,
@@ -131,4 +173,7 @@ jobs:
               sha: readme.sha
             });
 
-            core.info(`Updated Latest Projects with ${projects.length} public repositories.`);
+            core.info(
+              `Updated Latest Projects with ${projects.length} public repositories.`
+            );
+```
