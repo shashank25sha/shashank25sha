@@ -30,11 +30,11 @@ My newest public projects, updated automatically from GitHub.
 
 | Project / Repository | Description | Main language | Created |
 |---|---|---|---|
-| [KAPS-DCHAT-WEB](https://github.com/shashank25sha/KAPS-DCHAT-WEB) | KAPS DCHAT WEB is a Web3-based decentralized messaging platform concept focused on secure, privacy-oriented communication using cryptography and blockchain technology.   Developed by Team Run(g)ta, it won the Web3 Track at Hack-A-Sol 3.0, IIIT Naya Raipur, in September 2024.  | Not specified | 21 Dec 2026 |
+| [KAPS-DCHAT-WEB](https://github.com/shashank25sha/KAPS-DCHAT-WEB) | KAPS DCHAT WEB is a Web3-based decentralized messaging platform concept focused on secure, privacy-oriented communication using cryptography and blockchain technology.   Developed by Team Run(g)ta, it won the Web3 Track at Hack-A-Sol 3.0, IIIT Naya Raipur, in September 2024.  | Java | 21 Dec 2026 |
 | [Hastwani-Assistive-Glove](https://github.com/shashank25sha/Hastwani-Assistive-Glove) | HASTWANI is a Gesture-to-Speech and Voice-to-Text Assistive Glove. It converts hand gestures into speech for easier communication. It also converts spoken words into text for display. Designed to support accessible and barrier-free communication. | Not specified | 19 Dec 2026 |
 | [PRALAY-X](https://github.com/shashank25sha/PRALAY-X) | PRALAY-X is an AI-powered Intelligent Disaster Management Platform. It enables real-time disaster monitoring and risk assessment. The system supports emergency response and resource coordination. Designed to enhance disaster preparedness and save lives. | TypeScript | 07 Dec 2026 |
 
-*Last checked: 2026-12-21 00:11 UTC*
+*Last checked: 2026-12-21 00:34 UTC*
 <!-- LATEST-PROJECTS:END -->
 
 ### ✍️ Random Dev Quote
