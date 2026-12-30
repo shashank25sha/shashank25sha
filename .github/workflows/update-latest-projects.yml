@@ -1,9 +1,7 @@
-```yaml
 name: Update Latest Projects
 
 on:
   schedule:
-    # Check for new public repositories every 15 minutes (UTC).
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
@@ -25,15 +23,13 @@ jobs:
             const README_PATH = "README.md";
             const START = "<!-- LATEST-PROJECTS:START -->";
             const END = "<!-- LATEST-PROJECTS:END -->";
-            const MAX_PROJECTS = 6;
 
-            // Manually specify languages where GitHub API returns null.
             const languageOverrides = {
               "KAPS-DCHAT-WEB": "Java",
               "Hastwani-Assistive-Glove": "Java"
             };
 
-            // Fetch repositories owned by this account.
+            // Fetch ALL repositories owned by the account.
             const repositories = await github.paginate(
               github.rest.repos.listForUser,
               {
@@ -45,7 +41,7 @@ jobs:
               }
             );
 
-            // Keep only public, non-fork, non-archived repositories.
+            // Include every public, non-fork, non-archived repository.
             const projects = repositories
               .filter(repo =>
                 !repo.private &&
@@ -55,10 +51,11 @@ jobs:
               )
               .sort((a, b) =>
                 new Date(b.created_at) - new Date(a.created_at)
-              )
-              .slice(0, MAX_PROJECTS);
+              );
 
-            // Escape table values safely.
+            core.info(`Found ${projects.length} eligible public repositories.`);
+
+            // Escape Markdown table values.
             const escapeCell = value =>
               String(value || "—")
                 .replace(/\r?\n/g, " ")
@@ -66,7 +63,7 @@ jobs:
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
 
-            // Generate project table rows.
+            // Generate a row for every repository.
             const rows = projects.map(repo => {
               const name = escapeCell(repo.name);
 
@@ -98,13 +95,11 @@ jobs:
               START,
               "## 🚀 Latest Projects",
               "",
-              "My newest public projects, updated automatically from GitHub.",
+              "All my public GitHub projects, updated automatically.",
               "",
               "| Project / Repository | Description | Main language | Created |",
               "|---|---|---|---|",
-              ...(rows.length
-                ? rows
-                : ["| No eligible public repositories found yet | — | — | — |"]),
+              ...rows,
               "",
               `*Last checked: ${new Date().toISOString().replace("T", " ").slice(0, 16)} UTC*`,
               END
@@ -128,14 +123,13 @@ jobs:
               "base64"
             ).toString("utf8");
 
-            // Validate section markers.
+            // Validate README markers.
             const startCount = original.split(START).length - 1;
             const endCount = original.split(END).length - 1;
 
             if (startCount !== 1 || endCount !== 1) {
               throw new Error(
-                `README.md must contain exactly one ${START} marker and one ${END} marker. ` +
-                "Add the supplied marker block once, then run the workflow again."
+                `README.md must contain exactly one ${START} marker and one ${END} marker. Add the marker block once, then rerun.`
               );
             }
 
@@ -168,7 +162,7 @@ jobs:
               owner: OWNER,
               repo: PROFILE_REPO,
               path: README_PATH,
-              message: "chore: automatically update latest projects",
+              message: "chore: automatically update all latest projects",
               content: Buffer.from(updated, "utf8").toString("base64"),
               sha: readme.sha
             });
@@ -176,4 +170,3 @@ jobs:
             core.info(
               `Updated Latest Projects with ${projects.length} public repositories.`
             );
-```
